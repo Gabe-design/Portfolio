@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabriel Ross | Portfolio</title>
+    <title>Gabriel Ross | UX & Digital Design Portfolio</title>
+
+    <!-- Fonts & Icons -->
     <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
@@ -15,8 +17,8 @@
             padding: 0;
             color: #333;
             background-color: #f4f4f4;
-            transition: background 0.3s, color 0.3s;
         }
+
         nav {
             background: white;
             padding: 10px;
@@ -27,35 +29,21 @@
             width: 100%;
             z-index: 1000;
         }
+
         nav a {
             text-decoration: none;
             color: #0077b5;
             font-weight: bold;
             margin: 0 15px;
         }
+
         header {
             background: white;
-            padding: 20px;
+            padding: 30px 20px;
             text-align: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
-        .section {
-            background: white;
-            padding: 20px;
-            margin: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .contact-info, .social-links {
-            text-align: center;
-            margin-top: 20px;
-        }
-        .social-links a {
-            text-decoration: none;
-            margin: 0 10px;
-            font-size: 18px;
-            color: #0077b5;
-        }
+
         .profile-pic {
             display: block;
             margin: 20px auto;
@@ -64,68 +52,64 @@
             height: 150px;
             object-fit: cover;
         }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
         .section h2 {
             font-size: 24px;
             border-bottom: 1px solid #eee;
             padding-bottom: 10px;
             text-align: center;
         }
-        /* Dark Mode Styles */
-        body.dark-mode {
-            background-color: #121212;
-            color: #f4f4f4;
+
+        ul {
+            max-width: 800px;
+            margin: auto;
         }
-        .dark-mode nav, 
-        .dark-mode header,
-        .dark-mode .section {
-            background-color: #1e1e1e;
-            color: #f4f4f4;
-            box-shadow: 0 2px 5px rgba(255, 255, 255, 0.1);
+
+        li {
+            margin-bottom: 16px;
         }
-        .dark-mode nav a {
-            color: #1e90ff;
-        }
-        .toggle-container {
+
+        .contact-info, .social-links {
             text-align: center;
-            margin: 10px;
+            margin: 30px 0;
         }
-        .toggle-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
+
+        .social-links a {
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 18px;
             color: #0077b5;
         }
+
         @media (max-width: 768px) {
             .section {
-                padding: 15px;
                 margin: 10px;
-            }
-            .social-links a {
-                display: block;
-                margin-bottom: 10px;
+                padding: 20px;
             }
         }
     </style>
 </head>
+
 <body>
-    <!-- Dark Mode Toggle -->
-    <div class="toggle-container">
-        <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
-    </div>
 
-    <!-- Navigation Menu -->
-    <nav>
-        <a href="#about">About</a> |
-        <a href="#education">Education</a> |
-        <a href="#jobs">Jobs</a> |
-        <a href="#skills">Skills</a> |
-        <a href="#projects">Projects</a> |
-        <a href="#languages">Languages</a> |
-        <a href="#contact">Contact</a>
-    </nav>
+<!-- Navigation -->
+<nav>
+    <a href="#about">About</a> |
+    <a href="#projects">Projects</a> |
+    <a href="#skills">Skills</a> |
+    <a href="#experience">Experience</a> |
+    <a href="#contact">Contact</a>
+</nav>
 
-    <!-- Header -->
+<!-- Header -->
 <header>
     <img src="IMG_2423.jpg" alt="Profile picture of Gabriel Ross" class="profile-pic">
     <h1>Gabriel Ross</h1>
