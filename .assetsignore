@@ -1,0 +1,10 @@
+.git
+.git/**
+.gitignore
+.wrangler
+.wrangler/**
+.assetsignore
+wrangler.jsonc
+netlify.toml
+README.md
+IMG_2423.jpg

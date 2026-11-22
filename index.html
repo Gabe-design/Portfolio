@@ -1,262 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabriel Ross | UX & Digital Design Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Ross · Web Designer &amp; AI Builder</title>
+<meta name="description" content="Gabriel Ross co-runs MRD Studios, a two-person web studio in Ventura County, California, building websites for local businesses and AI tools that small nonprofits can run themselves.">
+<link rel="canonical" href="https://portfolio.gabrielaross8.workers.dev/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Gabriel Ross · Web Designer &amp; AI Builder">
+<meta property="og:description" content="Co-founder of MRD Studios. Websites for local businesses and AI tools for small nonprofits, built with Claude Code.">
+<meta property="og:url" content="https://portfolio.gabrielaross8.workers.dev/">
+<meta property="og:image" content="https://portfolio.gabrielaross8.workers.dev/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+  // Apply a saved theme before first paint. "darkMode" is the old site's key.
+  try {
+    var saved = localStorage.getItem("theme");
+    if (!saved && localStorage.getItem("darkMode") === "true") saved = "dark";
+    if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+  } catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Gabriel Ross",
+  "url": "https://portfolio.gabrielaross8.workers.dev/",
+  "image": "https://portfolio.gabrielaross8.workers.dev/gabriel-ross.jpg",
+  "jobTitle": "Web Designer & AI Builder",
+  "worksFor": { "@type": "Organization", "name": "MRD Studios", "url": "https://mrdstudios.tech/" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Thousand Oaks", "addressRegion": "CA", "addressCountry": "US" },
+  "alumniOf": [
+    { "@type": "EducationalOrganization", "name": "App Academy" },
+    { "@type": "CollegeOrUniversity", "name": "Moorpark College" }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/gabriel-r-3a6069269/",
+    "https://github.com/Gabe-design"
+  ]
+}
+</script>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --text: #1f1f1f;
+    --muted: #595959;
+    --accent: #0028e6;
+    --link: #1155cc;
+    --rule: #e2e2dd;
+    --tint: #f0f2ff;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111214;
+      --surface: #18191c;
+      --text: #ececea;
+      --muted: #a8a8a4;
+      --accent: #8fa3ff;
+      --link: #9fb8ff;
+      --rule: #2c2d31;
+      --tint: #1b1f33;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111214;
+    --surface: #18191c;
+    --text: #ececea;
+    --muted: #a8a8a4;
+    --accent: #8fa3ff;
+    --link: #9fb8ff;
+    --rule: #2c2d31;
+    --tint: #1b1f33;
+  }
 
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.65 var(--serif);
+    -webkit-text-size-adjust: 100%;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:hover { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  p { margin: 0 0 1em; }
+  ul, ol { margin: 0; padding: 0; }
 
-    <style>
-        body {
-            font-family: 'Roboto', sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            color: #333;
-            background-color: #f4f4f4;
-            transition: background 0.3s, color 0.3s;
-        }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 12px; z-index: 20; background: var(--surface); padding: 8px 12px; }
 
-        nav {
-            background: white;
-            padding: 10px;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-        }
+  .wrap { max-width: 760px; margin-left: auto; margin-right: auto; padding-left: 20px; padding-right: 20px; }
 
-        nav a {
-            text-decoration: none;
-            color: #0077b5;
-            font-weight: bold;
-            margin: 0 15px;
-        }
+  /* Top bar */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .top-bar { display: flex; align-items: center; gap: 20px; min-height: 56px; }
+  .brand {
+    font: italic 700 16px/1 var(--sans);
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .top nav { display: flex; gap: 18px; margin-left: auto; }
+  .top nav a {
+    font: 500 14px/1 var(--sans);
+    color: var(--muted);
+    text-decoration: none;
+    padding: 8px 0;
+  }
+  .top nav a:hover { color: var(--accent); }
+  .theme {
+    font: 500 13px/1 var(--sans);
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 7px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .theme:hover { color: var(--accent); border-color: var(--accent); }
 
-        header {
-            background: white;
-            padding: 30px 20px;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
+  /* Intro */
+  .hero { display: grid; grid-template-columns: 136px 1fr; gap: 32px; padding-top: 56px; padding-bottom: 8px; }
+  .avatar { width: 136px; height: 136px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
+  h1 {
+    font: italic 700 42px/1.05 var(--sans);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    margin: 4px 0 10px;
+  }
+  .role {
+    font: 500 14px/1.5 var(--sans);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 20px;
+  }
+  .role a { color: inherit; }
+  .links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 4px; }
+  .links a { font: 600 15px/1.4 var(--sans); }
+  .where { font: 14px/1.4 var(--sans); color: var(--muted); margin-top: 12px; }
 
-        .profile-pic {
-            display: block;
-            margin: 20px auto;
-            border-radius: 50%;
-            width: 150px;
-            height: 150px;
-            object-fit: cover;
-        }
+  /* Sections */
+  section.wrap { padding-top: 56px; }
+  h2 {
+    font: 700 15px/1.2 var(--sans);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+    margin: 0 0 22px;
+  }
+  .intro { color: var(--muted); }
+  h3 { font: 700 21px/1.25 var(--sans); color: var(--text); margin: 0; }
+  .meta {
+    font: 500 13px/1.4 var(--sans);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 6px 0 14px;
+  }
 
-        .toggle-container {
-            text-align: center;
-            margin: 10px 0;
-        }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin-bottom: 20px;
+  }
+  .facts { list-style: none; margin: 0 0 18px; }
+  .facts li { position: relative; padding-left: 20px; margin-bottom: 6px; }
+  .facts li::before {
+    content: ""; position: absolute; left: 2px; top: 0.7em;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  }
+  blockquote {
+    margin: 0 0 18px;
+    padding: 14px 18px;
+    background: var(--tint);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+  }
+  blockquote p { font-style: italic; margin: 0 0 6px; }
+  blockquote footer { font: 13px/1.4 var(--sans); color: var(--muted); }
+  .card-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; }
+  .card-links a { font: 600 15px/1.4 var(--sans); }
 
-        .toggle-btn {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            color: #0077b5;
-        }
+  .steps { list-style: none; counter-reset: step; }
+  .steps li { counter-increment: step; position: relative; padding-left: 44px; margin-bottom: 18px; }
+  .steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute; left: 0; top: 2px;
+    font: 700 14px/1.6 var(--sans);
+    color: var(--accent);
+  }
+  .steps strong, .facts strong { font-family: var(--sans); font-size: 16px; }
 
-        .section {
-            background: white;
-            padding: 25px;
-            margin: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
+  .now {
+    background: var(--tint);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 4px 0 18px;
+  }
+  .now p { margin: 0; }
+  .label {
+    font: 700 12px/1 var(--sans);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 8px;
+  }
 
-        .section h2 {
-            font-size: 24px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 10px;
-            text-align: center;
-        }
+  /* Background */
+  .group { margin-bottom: 34px; }
+  .group:last-child { margin-bottom: 0; }
+  h4 {
+    font: 700 13px/1.2 var(--sans);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin: 0 0 14px;
+  }
+  .entry { margin-bottom: 16px; }
+  .entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; align-items: baseline; }
+  .entry-title { font: 700 16px/1.4 var(--sans); }
+  .entry-date { font: 14px/1.4 var(--sans); color: var(--muted); white-space: nowrap; }
+  .entry p { margin: 2px 0 0; }
+  .skills { display: grid; grid-template-columns: 170px 1fr; gap: 10px 20px; }
+  .skills dt { font: 700 13px/1.65 var(--sans); color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; padding-top: 2px; }
+  .skills dd { margin: 0; }
 
-        ul {
-            max-width: 800px;
-            margin: auto;
-        }
+  /* Contact */
+  .big { font: 600 22px/1.3 var(--sans); margin-bottom: 8px; overflow-wrap: anywhere; }
+  .foot { padding-top: 64px; padding-bottom: 48px; }
+  .foot p { font: 13px/1.5 var(--sans); color: var(--muted); border-top: 1px solid var(--rule); padding-top: 18px; margin: 0; }
 
-        li {
-            margin-bottom: 16px;
-        }
-
-        .contact-info, .social-links {
-            text-align: center;
-            margin: 30px 0;
-        }
-
-        .social-links a {
-            text-decoration: none;
-            margin: 0 10px;
-            font-size: 18px;
-            color: #0077b5;
-        }
-
-        /* Dark Mode */
-        body.dark-mode {
-            background-color: #121212;
-            color: #f4f4f4;
-        }
-
-        .dark-mode nav,
-        .dark-mode header,
-        .dark-mode .section {
-            background-color: #1e1e1e;
-            color: #f4f4f4;
-            box-shadow: 0 2px 5px rgba(255,255,255,0.1);
-        }
-
-        .dark-mode nav a,
-        .dark-mode .toggle-btn,
-        .dark-mode .social-links a {
-            color: #1e90ff;
-        }
-
-        @media (max-width: 768px) {
-            .section {
-                margin: 10px;
-                padding: 20px;
-            }
-        }
-    </style>
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    .top-bar { flex-wrap: wrap; gap: 4px 12px; padding-top: 10px; padding-bottom: 6px; }
+    .theme { margin-left: auto; }
+    .top nav { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; gap: 0 16px; }
+    .top nav a { padding: 6px 0; }
+    html { scroll-padding-top: 104px; }
+    .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 36px; }
+    .avatar { width: 104px; height: 104px; }
+    h1 { font-size: 34px; }
+    section.wrap { padding-top: 44px; }
+    .card { padding: 20px 18px; }
+    .skills { grid-template-columns: 1fr; gap: 2px; }
+    .skills dd { margin-bottom: 12px; }
+  }
+  @media print {
+    .top, .theme { display: none; }
+    section.wrap { padding-top: 24px; }
+    .card { break-inside: avoid; }
+  }
+</style>
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- Dark Mode Toggle -->
-<div class="toggle-container">
-    <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
-</div>
-
-<!-- Navigation -->
-<nav>
-    <a href="#about">About</a> |
-    <a href="#projects">Projects</a> |
-    <a href="#skills">Skills</a> |
-    <a href="#experience">Experience</a> |
-    <a href="#contact">Contact</a>
-</nav>
-
-<!-- Header -->
-<header>
-    <img src="IMG_2423.jpg" alt="Profile picture of Gabriel Ross" class="profile-pic">
-    <h1>Gabriel Ross</h1>
-    <p><strong>UX & Digital Design Intern Candidate</strong></p>
+<header class="top">
+  <div class="wrap top-bar">
+    <a class="brand" href="#main">Gabriel Ross</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#nonprofits">Nonprofits</a>
+      <a href="#background">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme" type="button" id="theme-toggle">Dark mode</button>
+  </div>
 </header>
 
-<!-- About -->
-<div class="section" id="about">
-    <h2>About Me</h2>
-    <p>
-        Hi, I’m Gabriel Ross — a UX-focused digital designer with a strong foundation in designing and iterating
-        responsive web experiences directly in the browser. I focus on creating interfaces that are clear,
-        accessible, and easy to use.
-    </p>
-    <p>
-        My background is in front-end development, which allows me to translate design decisions directly into
-        working interfaces. I place a strong emphasis on user flows, information hierarchy, accessibility,
-        and reducing friction in digital experiences.
-    </p>
-    <p>
-        I’m currently pursuing opportunities where I can continue growing as a UX and digital designer while
-        learning industry tools and collaborating on real-world products.
-    </p>
-</div>
+<main id="main">
+  <div class="wrap hero">
+    <img class="avatar" src="gabriel-ross.jpg" width="480" height="480" alt="Gabriel Ross in sunglasses, with San Francisco Bay behind him">
+    <div>
+      <h1>Gabriel Ross</h1>
+      <p class="role">Web designer &amp; AI builder · Co-founder, <a href="https://mrdstudios.tech/" target="_blank" rel="noopener">MRD Studios</a></p>
+      <p>I co-run MRD Studios with Henry Moss. We build fast, mobile-first websites for local businesses in Ventura County, and AI tools that small nonprofits can run on their own.</p>
+      <p>I build with Claude Code instead of writing code by hand. I design each site, plan the work, write the instructions, and review and test every change on a preview before it goes live.</p>
+      <ul class="links">
+        <li><a href="mailto:gabrielaross8@gmail.com">Email</a></li>
+        <li><a href="gabriel-ross-resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+        <li><a href="https://www.linkedin.com/in/gabriel-r-3a6069269/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Gabe-design" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+      <p class="where">Thousand Oaks, California</p>
+    </div>
+  </div>
 
-<!-- Projects -->
-<div class="section" id="projects">
-    <h2>Projects</h2>
-    <ul>
-        <li>
-            <strong>StoreDash</strong> — SaaS storefront builder<br>
-            • Goal: Enable small business owners to quickly create and manage online storefronts<br>
-            • Role: End-to-end UX and front-end design (solo project)<br>
-            • UX Focus: Clear onboarding, responsive layouts, accessibility, task efficiency<br>
-            <a href="https://storedash.onrender.com" target="_blank">Live Site</a> |
-            <a href="https://github.com/Gabe-design/StoreDash" target="_blank">GitHub</a>
-        </li>
+  <section id="work" class="wrap" aria-labelledby="work-title">
+    <h2 id="work-title">Selected work</h2>
+    <p class="intro">Client sites from MRD Studios. Both are live on the owners' own domains, and both owners left a five-star Google review.</p>
 
-        <li>
-            <strong>Havenly</strong> — Rental marketplace platform<br>
-            • Goal: Create a clear and intuitive booking experience for guests and hosts<br>
-            • Role: End-to-end UX and front-end design (solo project)<br>
-            • UX Focus: Search clarity, booking flow simplicity, accessibility, responsive behavior<br>
-            <a href="https://havenly-heavenly-havens.onrender.com" target="_blank">Live Site</a> |
-            <a href="https://github.com/Gabe-design/Havenly" target="_blank">GitHub</a>
-        </li>
+    <article class="card">
+      <h3>SS Detail</h3>
+      <p class="meta">Mobile auto detailing · Ventura &amp; LA County · 2026</p>
+      <p>A detailing crew had a strong look on a site that couldn't carry it: one page pretending to be four, 5.1 MB of photos loading before anything else, and a quote form that only opened an email draft. We kept their design and rebuilt everything under it.</p>
+      <ul class="facts">
+        <li>Four real pages and a quote form that actually sends</li>
+        <li>Homepage down to about 600 KB on a laptop and 420 KB on a phone</li>
+        <li>Packages priced up front, and call or text from every phone screen</li>
+      </ul>
+      <blockquote>
+        <p>“Insanely professional and made me an amazing site with great speed when I needed it.”</p>
+        <footer>SS Detail, Google review</footer>
+      </blockquote>
+      <p class="card-links">
+        <a href="https://ssdetail.com/" target="_blank" rel="noopener">ssdetail.com ↗</a>
+        <a href="https://mrdstudios.tech/work/ss-detail/" target="_blank" rel="noopener">Case study ↗</a>
+      </p>
+    </article>
 
-        <li>
-            <strong>IdeaVault</strong> — Note-taking web application<br>
-            • Goal: Help users quickly capture and organize ideas in a distraction-free interface<br>
-            • Role: End-to-end UX and front-end design (solo project)<br>
-            • UX Focus: Simplicity, readability, intuitive navigation<br>
-            <a href="https://ideavault-o4k2.onrender.com/about" target="_blank">Live Site</a> |
-            <a href="https://github.com/kaidenkliegl/IdeaVault" target="_blank">GitHub</a>
-        </li>
+    <article class="card">
+      <h3>10-4 Handyman Services</h3>
+      <p class="meta">Handyman &amp; light remodeling · Madison, Wisconsin · 2026</p>
+      <p>A family handyman crew whose template site had four blank pages and a quote form with no fields. We rebuilt it around one job: get a homeowner to call or ask for a quote.</p>
+      <ul class="facts">
+        <li>Six working pages, with each of their eight services written up</li>
+        <li>Six real jobs shown before, during and after, in the owners' own photos</li>
+        <li>A quote form that takes photos of the job, so the crew can price it before the visit</li>
+        <li>18px text and large tap targets for the older homeowners they serve</li>
+      </ul>
+      <blockquote>
+        <p>“Gabriel and Henry modeled my companies website to look and work exactly the way I wanted it to.”</p>
+        <footer>Ulises Garcia, Google review</footer>
+      </blockquote>
+      <p class="card-links">
+        <a href="https://10-4handyman.org/" target="_blank" rel="noopener">10-4handyman.org ↗</a>
+        <a href="https://mrdstudios.tech/work/10-4-handyman/" target="_blank" rel="noopener">Case study ↗</a>
+      </p>
+    </article>
+  </section>
+
+  <section id="process" class="wrap" aria-labelledby="process-title">
+    <h2 id="process-title">How I build with AI</h2>
+    <p>Claude Code writes the code. My job is deciding what gets built, describing it clearly, and checking the result before anyone else sees it.</p>
+    <ol class="steps">
+      <li><strong>Start with something real.</strong> Every client sees a working demo before they pay anything, so the first conversation is about a site they can click through, not a mockup.</li>
+      <li><strong>Write the brief.</strong> I turn what the site has to do into plain, step-by-step instructions: who the visitor is, what they need, and what counts as done.</li>
+      <li><strong>Build on a branch.</strong> Every change goes on a separate copy of the site with its own preview. Nothing reaches the live site until I've clicked through it on a laptop and a phone.</li>
+      <li><strong>Keep people in charge.</strong> Clients own their domain and accounts. Reviews are quoted word for word. No AI-written testimonials, no stock photos passed off as a client's work, and no numbers nobody measured.</li>
+    </ol>
+  </section>
+
+  <section id="nonprofits" class="wrap" aria-labelledby="nonprofits-title">
+    <h2 id="nonprofits-title">AI tools for nonprofits</h2>
+    <p>MRD Studios runs a community track for small nonprofits: short, fixed-scope projects that fix one process, often with a custom AI tool, and end with a staff member trained to run it. It's free for the first three partner organizations.</p>
+    <ul class="facts">
+      <li><strong>Listen first.</strong> Each project starts by learning how the work runs today and how long it takes, so any result can be checked against that starting point.</li>
+      <li><strong>A plain-English AI policy.</strong> Every partner starts with a written AI usage policy, organized around the 4D AI Fluency framework (Delegation, Description, Discernment, Diligence) taught in Anthropic's AI Fluency course.</li>
+      <li><strong>Made to be handed over.</strong> Tools run on software the organization already uses, so a non-technical teammate can keep them going.</li>
     </ul>
-</div>
+    <div class="now">
+      <span class="label">Now</span>
+      <p>Joining the CTO of a small faith-based nonprofit in Ventura County, the track's first partner, to build web and AI tools.</p>
+    </div>
+    <p class="card-links"><a href="https://mrdstudios.tech/community/" target="_blank" rel="noopener">About the community track ↗</a></p>
+  </section>
 
-<!-- Skills -->
-<div class="section" id="skills">
-    <h2>Skills</h2>
-    <ul>
-        <li>User-centered design thinking</li>
-        <li>Responsive layout and interaction design</li>
-        <li>Accessibility-first design (WCAG fundamentals)</li>
-        <li>User flows & information hierarchy</li>
-        <li>HTML/CSS-based prototyping</li>
-        <li>Iterative design and feedback-driven improvement</li>
-        <li>Collaboration and cross-functional communication</li>
+  <section id="background" class="wrap" aria-labelledby="background-title">
+    <h2 id="background-title">Background</h2>
+
+    <div class="group">
+      <h4>Experience</h4>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">Co-founder, design &amp; development · MRD Studios</span><span class="entry-date">Sept 2026 – present</span></div>
+        <p>Two-person web studio in Thousand Oaks. I design every site, direct the build with Claude Code, and test and launch it.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">Associate · In-N-Out Burger</span><span class="entry-date">Mar 2024 – present</span></div>
+        <p>Front counter, drive-thru and prep in a high-volume restaurant in Westlake Village. Host-certified, with a safety award.</p>
+      </div>
+    </div>
+
+    <div class="group">
+      <h4>Certifications</h4>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">Claude 101 · Anthropic</span><span class="entry-date">2026</span></div>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">AI Fluency: Framework &amp; Foundations · Anthropic</span><span class="entry-date">2026</span></div>
+      </div>
+    </div>
+
+    <div class="group">
+      <h4>Education</h4>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">App Academy</span><span class="entry-date">Completed Aug 2025</span></div>
+        <p>Certificate in software engineering: 888 hours, part-time and online.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">Moorpark College</span><span class="entry-date">2024 – present</span></div>
+        <p>A.S. Computer Science and A.S. Business Administration, both in progress (part-time).</p>
+      </div>
+    </div>
+
+    <div class="group">
+      <h4>Skills</h4>
+      <dl class="skills">
+        <dt>Design</dt>
+        <dd>UX/UI design, wireframing and prototyping, user flows and information architecture, accessibility (WCAG fundamentals), responsive design</dd>
+        <dt>Building with AI</dt>
+        <dd>Claude and Claude Code, writing clear build instructions, reviewing and testing every change on a live preview before launch</dd>
+        <dt>Platforms</dt>
+        <dd>Next.js and Astro sites, Cloudflare hosting, GitHub, Google Business Profile</dd>
+      </dl>
+    </div>
+
+    <div class="group">
+      <h4>Earlier projects (App Academy)</h4>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">StoreDash</span><span class="entry-date"><a href="https://github.com/Gabe-design/StoreDash" target="_blank" rel="noopener">GitHub ↗</a></span></div>
+        <p>A storefront builder for small business owners. I designed the wireframes and responsive layouts for setting up and managing an online store.</p>
+      </div>
+      <div class="entry">
+        <div class="entry-head"><span class="entry-title">Havenly</span><span class="entry-date"><a href="https://github.com/Gabe-design/Havenly" target="_blank" rel="noopener">GitHub ↗</a></span></div>
+        <p>A rental marketplace. I designed the flows for browsing, booking and hosting, including search, filters and photo galleries.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <p class="big"><a href="mailto:gabrielaross8@gmail.com">gabrielaross8@gmail.com</a></p>
+    <p>747-234-7988 · Thousand Oaks, California</p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/gabriel-r-3a6069269/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Gabe-design" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://mrdstudios.tech/" target="_blank" rel="noopener">MRD Studios</a></li>
+      <li><a href="gabriel-ross-resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
     </ul>
-</div>
+  </section>
+</main>
 
-<!-- Experience -->
-<div class="section" id="experience">
-    <h2>Experience</h2>
-    <ul>
-        <li><strong>Restaurant Associate</strong> — In-N-Out Burger (2024–Present)</li>
-    </ul>
-</div>
+<footer class="wrap foot">
+  <p>© 2026 Gabriel Ross. Designed by me, built with Claude Code.</p>
+</footer>
 
-<!-- Contact -->
-<div class="contact-info section" id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:gabrielaross8@gmail.com">disneyinternship1901@gmail.com</a></p>
-    <p>Phone: 747-234-7988</p>
-</div>
-
-<!-- Social -->
-<div class="social-links">
-    <a href="https://www.linkedin.com/in/gabriel-r-3a6069269/" target="_blank">
-        <i class="fab fa-linkedin"></i> LinkedIn
-    </a>
-    <a href="https://github.com/Gabe-design" target="_blank">
-        <i class="fab fa-github"></i> GitHub
-    </a>
-</div>
-
-<!-- Dark Mode Script -->
 <script>
-    function toggleDarkMode() {
-        document.body.classList.toggle("dark-mode");
-        localStorage.setItem("darkMode", document.body.classList.contains("dark-mode"));
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("theme-toggle");
+    var media = window.matchMedia("(prefers-color-scheme: dark)");
+    function current() { return root.dataset.theme || (media.matches ? "dark" : "light"); }
+    function label() {
+      var next = current() === "dark" ? "light" : "dark";
+      btn.textContent = next === "dark" ? "Dark mode" : "Light mode";
+      btn.setAttribute("aria-label", "Switch to " + next + " mode");
     }
-
-    if (localStorage.getItem("darkMode") === "true") {
-        document.body.classList.add("dark-mode");
-    }
+    btn.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      label();
+    });
+    if (media.addEventListener) media.addEventListener("change", label);
+    label();
+  })();
 </script>
-
 </body>
 </html>

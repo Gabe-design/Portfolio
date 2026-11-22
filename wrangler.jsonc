@@ -1,0 +1,11 @@
+// Deploys this folder as the static "portfolio" Worker at
+// portfolio.gabrielaross8.workers.dev. Run from this folder:
+//   npx wrangler deploy
+// (Wrangler needs Node 22.) Files listed in .assetsignore are not uploaded.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "."
+  }
+}
