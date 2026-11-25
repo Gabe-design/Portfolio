@@ -171,6 +171,9 @@
   }
   .intro { color: var(--muted); }
   h3 { font: 700 21px/1.25 var(--sans); color: var(--text); margin: 0; }
+  /* For names styled in capitals by their owners. In a sans face, a capital I
+     next to a lowercase i reads as "li"; the text stays title case for screen readers. */
+  .caps { text-transform: uppercase; letter-spacing: 0.04em; }
   .meta {
     font: 500 13px/1.4 var(--sans);
     color: var(--muted);
@@ -314,7 +317,7 @@
 
   <section id="work" class="wrap" aria-labelledby="work-title">
     <h2 id="work-title">Selected work</h2>
-    <p class="intro">Client sites from MRD Studios. Both are live on the owners' own domains, and both owners left a five-star Google review.</p>
+    <p class="intro">Client sites from MRD Studios. All three are live on the owners' own domains, and each owner left a five-star Google review.</p>
 
     <article class="card">
       <h3>SS Detail</h3>
@@ -352,6 +355,26 @@
       <p class="card-links">
         <a href="https://10-4handyman.org/" target="_blank" rel="noopener">10-4handyman.org ↗</a>
         <a href="https://mrdstudios.tech/work/10-4-handyman/" target="_blank" rel="noopener">Case study ↗</a>
+      </p>
+    </article>
+
+    <article class="card">
+      <h3 class="caps">Iidiosyncratic</h3>
+      <p class="meta">Creative media · New York · 2026</p>
+      <p>A New York creator starting a creative media company had no website, and the link in his bio pointed to a domain nobody had registered. We built one site for both sides of the business: brand work, and his own travel films, photography and poetry.</p>
+      <ul class="facts">
+        <li>Three pages: Studio for brand work, Journal for his own stories, and a media kit</li>
+        <li>A two-page media kit PDF that a brand can download and forward</li>
+        <li>One contact form that switches between business inquiries and creative collaborations</li>
+        <li>His own words throughout, and only numbers counted from his public profiles</li>
+      </ul>
+      <blockquote>
+        <p>“They were able to fully understand the vision I wanted for my website and able to implement all the changes I wanted without having me tell them everything.”</p>
+        <footer>Malcolm Williams, Google review</footer>
+      </blockquote>
+      <p class="card-links">
+        <a href="https://iidiosyncratic.com/" target="_blank" rel="noopener">iidiosyncratic.com ↗</a>
+        <a href="https://mrdstudios.tech/work/iidiosyncratic/" target="_blank" rel="noopener">Case study ↗</a>
       </p>
     </article>
   </section>
